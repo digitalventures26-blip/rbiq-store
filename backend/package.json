@@ -10,7 +10,6 @@
     "seed:demo": "node scripts/seedDemoData.js",
     "seed:clear-demo": "node scripts/seedDemoData.js --clear",
     "make-admin": "node scripts/makeAdmin.js",
-    "import:woo": "node scripts/importWooCommerce.js",
     "import:sheet": "node scripts/importSheet.js",
     "seed:demo-orders": "node scripts/seedDemoOrders.js",
     "seed:pages": "node scripts/seedPages.js"

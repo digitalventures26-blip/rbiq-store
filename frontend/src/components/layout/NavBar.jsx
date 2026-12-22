@@ -120,10 +120,11 @@ export default function Navbar({ cartCount = 0 }) {
             <NavLink to="/faq" className={linkClass} onClick={closeAll}>FAQ</NavLink>
             <NavLink to="/contact-us" className={linkClass} onClick={closeAll}>Contact Us</NavLink>
             <NavLink to="/blog" className={linkClass} onClick={closeAll}>Blog</NavLink>
-            <NavLink to="/my-learning" className={linkClass} onClick={closeAll}>My Learning</NavLink>
             {user ? (
               <>
                 <NavLink to="/account/profile" className={linkClass} onClick={closeAll}>My Profile</NavLink>
+                <NavLink to="/account/orders" className={linkClass} onClick={closeAll}>My Orders</NavLink>
+                <NavLink to="/account/addresses" className={linkClass} onClick={closeAll}>My Addresses</NavLink>
                 {isAdmin && <NavLink to="/admin" className={linkClass} onClick={closeAll}>Admin dashboard</NavLink>}
                 <button className="btn-navy mt-3" onClick={handleLogout}>Logout</button>
               </>

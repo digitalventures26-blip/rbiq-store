@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, LogOut, MapPin, ShoppingBag, User, BookOpen } from 'lucide-react';
+import { LayoutDashboard, LogOut, MapPin, ShoppingBag, User } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 
 export default function UserMenu() {
@@ -26,7 +26,6 @@ export default function UserMenu() {
           <Link to="/account/profile" className={item}><User className="h-4 w-4" />My Profile</Link>
           <Link to="/account/orders" className={item}><ShoppingBag className="h-4 w-4" />My Orders</Link>
           <Link to="/account/addresses" className={item}><MapPin className="h-4 w-4" />My Addresses</Link>
-          <Link to="/my-learning" className={item}><BookOpen className="h-4 w-4" />My Learning</Link>
           <button onClick={handleLogout} className={item}><LogOut className="h-4 w-4" />Logout</button>
         </div>
       </div>

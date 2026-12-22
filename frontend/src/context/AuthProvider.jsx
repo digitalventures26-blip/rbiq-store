@@ -46,6 +46,16 @@ export default function AuthProvider({ children }) {
     []
   );
 
+  // The database copies the name from the login token, so get a new token after the name changes.
+  const syncName = useCallback(async () => {
+    try {
+      await auth.currentUser.getIdToken(true);
+      await loadAccount();
+    } catch {
+      /* the name is saved in Firebase; the database catches up at the next token refresh */
+    }
+  }, [loadAccount]);
+
   useEffect(() => {
     if (!firebaseReady) return undefined;
     return onAuthStateChanged(auth, (u) => {
@@ -71,7 +81,8 @@ export default function AuthProvider({ children }) {
       /* account exists; the user can resend from the banner */
     }
     setUser(toProfile(cred.user));
-  }, []);
+    await syncName();
+  }, [syncName]);
 
   const login = useCallback((email, password) => signInWithEmailAndPassword(auth, email, password), []);
 
@@ -119,7 +130,8 @@ export default function AuthProvider({ children }) {
   const updateName = useCallback(async (name) => {
     await updateProfile(auth.currentUser, { displayName: name });
     setUser(toProfile(auth.currentUser));
-  }, []);
+    await syncName();
+  }, [syncName]);
 
   const value = useMemo(
     () => ({

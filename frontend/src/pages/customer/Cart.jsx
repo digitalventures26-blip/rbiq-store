@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, Truck } from 'lucide-react';
 import useCart from '../../hooks/useCart';
+import CartLoadError from '../../components/common/CartLoadError';
 import EmptyState from '../../components/common/emptyState';
 import Skeleton from '../../components/common/Skeleton';
 import { inr } from '../../utils/format';
 
 export default function Cart() {
-  const { items, summary, loading, busy, dropped, setQuantity, remove } = useCart();
+  const { items, summary, loading, loadError, reload, busy, dropped, setQuantity, remove } = useCart();
   const navigate = useNavigate();
   const [error, setError] = useState('');
 
@@ -26,6 +27,10 @@ export default function Cart() {
 
   if (loading) {
     return <div className="container-page py-10"><Skeleton className="h-64" /></div>;
+  }
+
+  if (loadError) {
+    return <div className="container-page py-16"><CartLoadError message={loadError} onRetry={reload} /></div>;
   }
 
   if (!items.length) {
