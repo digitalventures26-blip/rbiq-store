@@ -61,7 +61,7 @@ export default function AdminLayout() {
         </div>
       )}
 
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-slate-100 bg-white px-4 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-[72px] items-center gap-3 border-b border-slate-100 bg-white px-4 lg:hidden">
         <button onClick={() => setOpen((o) => !o)} aria-label="Toggle admin menu" className="rounded-full p-2 hover:bg-brand-mist">
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
