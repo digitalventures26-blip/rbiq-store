@@ -40,7 +40,7 @@ export default function Navbar({ cartCount = 0 }) {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
       <div className="container-page flex h-20 items-center justify-between">
-        <Link to="/" aria-label="RBIQ home" onClick={closeAll}><Logo showTagline /></Link>
+        <Link to="/" aria-label="RBIQ home" onClick={closeAll}><Logo /></Link>
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
