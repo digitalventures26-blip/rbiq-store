@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-slate-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-brand-navy; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue/30 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-brand-warm text-white shadow-glow hover:-translate-y-0.5 hover:brightness-105; }
+  .btn-secondary { @apply btn border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white; }
+  .btn-navy { @apply btn bg-brand-navy text-white hover:bg-brand-blue; }
+  .card { @apply rounded-3xl border border-slate-100 bg-white shadow-soft; }
+  .text-gradient-warm { @apply bg-brand-warm bg-clip-text text-transparent; }
+  .text-gradient-cool { @apply bg-brand-cool bg-clip-text text-transparent; }
+  .section-title { @apply text-2xl font-extrabold sm:text-3xl; }
+}

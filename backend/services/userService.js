@@ -1,0 +1,35 @@
+import User from '../models/User.js';
+
+// Creates the customer record on first login and refreshes contact fields from the verified token.
+// The role is only written on INSERT (always "customer") and is never touched afterwards,
+// so nothing a user sends can change it.
+export async function syncUserFromToken(decoded) {
+  const set = {
+    lastLoginAt: new Date(),
+    emailVerified: Boolean(decoded.email_verified),
+    phoneVerified: Boolean(decoded.phone_number),
+  };
+  if (decoded.email) set.email = decoded.email.toLowerCase();
+  if (decoded.phone_number) set.phone = decoded.phone_number;
+
+  const setOnInsert = { role: 'customer', status: 'active' };
+  if (decoded.name) setOnInsert.fullName = decoded.name;
+
+  const upsert = (fields) =>
+    User.findOneAndUpdate(
+      { firebaseUid: decoded.uid },
+      { $set: fields, $setOnInsert: setOnInsert },
+      { upsert: true, returnDocument: 'after', runValidators: true }
+    );
+
+  try {
+    return await upsert(set);
+  } catch (err) {
+    if (err.code !== 11000) throw err;
+    // Two first requests raced, or the email already belongs to another account.
+    const existing = await User.findOne({ firebaseUid: decoded.uid });
+    if (existing) return existing;
+    delete set.email;
+    return upsert(set);
+  }
+}
